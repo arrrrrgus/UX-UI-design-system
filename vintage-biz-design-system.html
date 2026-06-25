@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VINTAGE BIZ Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --surface: #fff8f5;
+      --paper: #f6eee7;
+      --polaroid: #fffdf9;
+      --brick: #bf5737;
+      --brick-dark: #96432b;
+      --olive: #384235;
+      --sepia: #7a5a3a;
+      --gold: #c59b5c;
+      --text: #26221f;
+      --muted: #6d625b;
+      --line: #e7d8cf;
+      --good: #4f6f46;
+      --warn: #b7791f;
+      --danger: #9f332d;
+      --radius: 8px;
+      --shadow: 0 16px 32px rgb(38 34 31 / 12%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .shell {
+      margin: 0 auto;
+      max-width: 1180px;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      gap: 28px;
+      grid-template-columns: 1.1fr .9fr;
+      padding: 28px 0 40px;
+    }
+
+    .eyebrow,
+    .tag,
+    .badge {
+      align-items: center;
+      border-radius: 6px;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 800;
+      gap: 6px;
+      letter-spacing: 0;
+      line-height: 16px;
+      min-height: 24px;
+      padding: 3px 8px;
+    }
+
+    .eyebrow {
+      background: rgb(191 87 55 / 10%);
+      border: 1px solid rgb(191 87 55 / 24%);
+      color: var(--brick);
+      margin-bottom: 14px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      color: var(--text);
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: clamp(38px, 8vw, 76px);
+      max-width: 760px;
+    }
+
+    h2 {
+      font-size: 30px;
+      margin-bottom: 16px;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .lead {
+      color: var(--text);
+      font-size: 18px;
+      line-height: 30px;
+      margin-top: 18px;
+      max-width: 700px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .button {
+      align-items: center;
+      border-radius: var(--radius);
+      cursor: default;
+      display: inline-flex;
+      font-size: 15px;
+      font-weight: 800;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 16px;
+      text-decoration: none;
+    }
+
+    .button.primary {
+      background: var(--brick);
+      border: 1px solid var(--brick);
+      color: var(--surface);
+    }
+
+    .button.secondary {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--olive);
+    }
+
+    .archive-preview {
+      align-self: end;
+      background: var(--polaroid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 10px 10px 22px;
+      transform: rotate(1.2deg);
+    }
+
+    .preview-photo {
+      align-items: end;
+      aspect-ratio: 4 / 5;
+      background:
+        linear-gradient(180deg, rgb(38 34 31 / 2%), rgb(38 34 31 / 28%)),
+        url("https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80") center / cover;
+      border-radius: 6px;
+      display: flex;
+      padding: 12px;
+    }
+
+    .tag {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--sepia);
+    }
+
+    .tag.active {
+      background: var(--brick);
+      border-color: var(--brick);
+      color: var(--surface);
+    }
+
+    .preview-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .price {
+      color: var(--text);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .section {
+      border-bottom: 1px solid var(--line);
+      padding: 38px 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .swatch {
+      background: var(--color);
+      border: 1px solid rgb(38 34 31 / 12%);
+      border-radius: var(--radius);
+      min-height: 112px;
+      padding: 12px;
+    }
+
+    .swatch.light {
+      color: var(--text);
+    }
+
+    .swatch.dark {
+      color: var(--surface);
+    }
+
+    .swatch strong,
+    .token strong {
+      display: block;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .swatch span,
+    .token span {
+      display: block;
+      font-size: 12px;
+      margin-top: 4px;
+      opacity: .78;
+    }
+
+    .type-row {
+      align-items: baseline;
+      border-top: 1px solid var(--line);
+      display: grid;
+      gap: 16px;
+      grid-template-columns: 180px 1fr 100px;
+      padding: 16px 0;
+    }
+
+    .type-sample.heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 42px;
+    }
+
+    .type-sample.body {
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .product-card {
+      background: var(--polaroid);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 8px 8px 16px;
+    }
+
+    .product-image {
+      align-items: end;
+      aspect-ratio: 4 / 5;
+      background: var(--paper) center / cover;
+      border-radius: 6px;
+      display: flex;
+      padding: 10px;
+    }
+
+    .product-card h3 {
+      margin-top: 12px;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .badge {
+      background: rgb(56 66 53 / 10%);
+      border: 1px solid rgb(56 66 53 / 26%);
+      color: var(--olive);
+      margin-top: 10px;
+    }
+
+    .condition-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .condition-item {
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      display: flex;
+      justify-content: space-between;
+      min-height: 48px;
+      padding: 10px 12px;
+    }
+
+    .condition-item b {
+      color: var(--olive);
+      font-size: 13px;
+    }
+
+    .screen-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .screen-list li {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      color: var(--muted);
+      list-style: none;
+      padding: 14px;
+    }
+
+    .screen-list strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .prompt {
+      background: var(--olive);
+      border-radius: var(--radius);
+      color: var(--surface);
+      font-size: 15px;
+      line-height: 24px;
+      padding: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid.two,
+      .grid.three,
+      .grid.four {
+        grid-template-columns: 1fr;
+      }
+
+      .archive-preview {
+        transform: none;
+      }
+
+      .type-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">HERITAGE MARKETPLACE</div>
+        <h1>VINTAGE BIZ</h1>
+        <p class="lead">Design system สำหรับ C2C marketplace ของแฟชั่นวินเทจและของสะสม ภายใต้แนวคิด Curated History: นิตยสารเก่า หอจดหมายเหตุระดับไฮเอนด์ และอีคอมเมิร์ซสมัยใหม่ในประสบการณ์เดียวกัน</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#components">ดู Components</a>
+          <a class="button secondary" href="#tokens">ดู Design Tokens</a>
+        </div>
+      </div>
+
+      <article class="archive-preview">
+        <div class="preview-photo">
+          <span class="tag active">90s Archive</span>
+        </div>
+        <div class="preview-caption">
+          <div>
+            <h3>Faded Denim Jacket</h3>
+            <p class="meta">Light wear, original tag</p>
+          </div>
+          <div class="price">฿2,900</div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <h2>Brand Concept</h2>
+      <div class="grid three">
+        <div class="panel">
+          <h3>Archive First</h3>
+          <p>ทุกสินค้าถูกนำเสนอเหมือนวัตถุที่มีประวัติ พร้อมข้อมูลยุค วัสดุ สภาพ และที่มา</p>
+        </div>
+        <div class="panel">
+          <h3>Condition Transparency</h3>
+          <p>ตำหนิ ป้ายแท็ก ไซซ์ และรูปตอนสวมใส่เป็นข้อมูลหลักก่อนตัดสินใจซื้อหรือต่อรอง</p>
+        </div>
+        <div class="panel">
+          <h3>Community Expertise</h3>
+          <p>Verified Enthusiast ช่วยสร้างความเชื่อมั่นให้ร้านค้าและยกระดับฟีดให้มีคุณภาพ</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tokens">
+      <h2>Color Palette</h2>
+      <div class="grid four">
+        <div class="swatch light" style="--color: #fff8f5"><strong>Surface</strong><span>#fff8f5</span></div>
+        <div class="swatch light" style="--color: #f6eee7"><strong>Paper</strong><span>#f6eee7</span></div>
+        <div class="swatch dark" style="--color: #bf5737"><strong>Brick Orange</strong><span>#bf5737</span></div>
+        <div class="swatch dark" style="--color: #384235"><strong>Dark Olive</strong><span>#384235</span></div>
+        <div class="swatch dark" style="--color: #7a5a3a"><strong>Sepia</strong><span>#7a5a3a</span></div>
+        <div class="swatch dark" style="--color: #26221f"><strong>Faded Black</strong><span>#26221f</span></div>
+        <div class="swatch light" style="--color: #e7d8cf"><strong>Soft Line</strong><span>#e7d8cf</span></div>
+        <div class="swatch dark" style="--color: #c59b5c"><strong>Archive Gold</strong><span>#c59b5c</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Typography</h2>
+      <div class="type-row">
+        <strong>Headings</strong>
+        <div class="type-sample heading">Playfair Display</div>
+        <span class="meta">Classic / Editorial</span>
+      </div>
+      <div class="type-row">
+        <strong>Body & UI</strong>
+        <div class="type-sample body">Inter ใช้กับเนื้อหา ราคา ฟอร์ม dashboard filter และ navigation เพื่ออ่านง่ายบนมือถือ</div>
+        <span class="meta">Clear / Functional</span>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <h2>Core Components</h2>
+      <div class="grid three">
+        <article class="product-card">
+          <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80')">
+            <span class="tag active">80s</span>
+          </div>
+          <h3>Leather Bomber</h3>
+          <p class="meta">Good condition, soft creasing</p>
+          <div class="price">฿4,800</div>
+          <span class="badge">Verified Enthusiast</span>
+        </article>
+
+        <article class="panel">
+          <h3>Condition Report</h3>
+          <p>สื่อสารสภาพสินค้าให้โปร่งใสก่อนซื้อและก่อนต่อรองราคา</p>
+          <div class="condition-list">
+            <div class="condition-item"><span>Overall grade</span><b>Good</b></div>
+            <div class="condition-item"><span>Visible flaws</span><b>2 photos</b></div>
+            <div class="condition-item"><span>Original tag</span><b>Available</b></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3>Make an Offer</h3>
+          <p>ระบบต่อรองเป็นหัวใจของ marketplace มือสอง ต้องเห็นราคาปัจจุบัน ช่วงแนะนำ และเวลาหมดอายุชัดเจน</p>
+          <div class="hero-actions">
+            <span class="button primary">ต่อรองราคา</span>
+            <span class="button secondary">ตั้งแจ้งเตือนงบ</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Screens Structure</h2>
+      <ul class="screen-list">
+        <li><strong>Login / Register</strong>แยก Buyer และ Seller พร้อมทางสมัคร Verified Enthusiast</li>
+        <li><strong>Home / Discovery</strong>Era browsing, curated drops, budget alerts และร้านค้าที่ผ่านการยืนยัน</li>
+        <li><strong>Product Detail</strong>Gallery, condition report, measurements, seller profile และ Make an Offer</li>
+        <li><strong>Shop Feed</strong>ฟีดจาก Verified Enthusiasts พร้อม new drops, price drops และ story posts</li>
+        <li><strong>Seller Dashboard</strong>Analytics 7 วัน, offers, inventory alerts, top products และ traffic source</li>
+        <li><strong>Edit / List Product</strong>ลงขายด้วยรูป front, back, flaw, tag, worn fit พร้อม condition report</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Figma Make / AI Prompt</h2>
+      <div class="prompt">
+        Mobile marketplace app for vintage fashion, high-end digital archive aesthetic, warm cream background (#fff8f5), brick orange accents (#bf5737), elegant serif headings using Playfair Display, clean Inter body typography, polaroid-style product cards with era tags, verified enthusiast seller badges, condition report modules, make an offer flow, budget alerts, professional nostalgic mood, clean UI with classic typography.
+      </div>
+    </section>
+  </main>
+</body>
+</html>
